@@ -66,7 +66,7 @@ faceScan
 
 ```js
 React.useEffect(() => {
-  // intialize all the callbacks like onFrame, onScanFinish, onError etc.
+  // initialize all the callbacks like onFrame, onScanFinish, onError etc.
   ...
 
   // Start Scan Process
@@ -81,7 +81,7 @@ React.useEffect(() => {
 
 ### `onFrame()`
 
-During Scan you recieve data from every processed frame through this callback.
+During Scan you receive data from every processed frame through this callback.
 | Property Name | Type | Description |
 | --- | --- | --- |
 | type | string | Type of the frame. Which can be either `"calibration"` or `"scan"` |
@@ -95,8 +95,8 @@ During Scan you recieve data from every processed frame through this callback.
 If any error occurs during Scan, this callback will be called with the `Error` object.
 | Error Message | Cause/Reason |
 | --- | --- |
-| Please check your internet connection & try again. | SDK failed to download neccessary files for AI scan. |
-| Face not Detected. | Face is not visible in the camera frame. |
+| Please check your internet connection & try again. | SDK failed to download necessary files for AI scan. |
+| Face not detected. | Face is not visible in the camera frame. |
 | No suitable subject detected. If the issue persists, consider adjusting the framing or removing any obstructions from the view. | No human face detected for a certain duration during scan-time. |
 
 [More Errors...](#Errors)
@@ -117,14 +117,15 @@ This function call starts the Scan.
 | --- | --- | --- | --- |
 | calibrationTime_inSec | number | 10 | Duration of Calibration phase in sec (3-20) |
 | scanTime_inSec | number | 60 | Duration of Scan phase in sec (30-120) |
+| livelinessDetectionTime_inSec | number | min(55, scanTime_inSec) | Duration in sec (10 to scanTime_inSec) within which liveliness is detected |
 | models_path | string | CarePlix CDN | Path of the models directory, if model files are self-hosted |
 | liteModeRedetectionInterval_inSec | number | 3 | Face Re-Detection interval for [Lite-Mode](#LiteMode) |
 | deviceModel | string | window.navigator.userAgent | The Model name/number of the Device. e.g. "SM-S918B" denotes a "Samsung S23 Ultra" device. If this parameter isn't provided then Model is assumed from [userAgentData](https://developer.mozilla.org/en-US/docs/Web/API/Navigator/userAgentData) or [userAgent](https://developer.mozilla.org/en-US/docs/Web/API/Navigator/userAgent) |
 | draw_type | string | "face-circle" | Drawing type on face during the scan<br>Possible options are "face-circle" or "bounding-box" or "corner-box" |
 | draw_color | string | "#fff" | Draw color of the above draw_type |
 | strict_mode | boolean | false | Strict Mode Config ([Read More](#StrictMode)) |
-| videoElement | HTMLVideoElement | | Ref (React) or DOMElement refering to video element |
-| canvasElement | HTMLCanvasElement | | Ref (React) or DOMElement refering to canvas element |
+| videoElement | HTMLVideoElement | | Ref (React) or DOMElement referring to video element |
+| canvasElement | HTMLCanvasElement | | Ref (React) or DOMElement referring to canvas element |
 
 ### `stopScan()`
 
@@ -175,7 +176,7 @@ fingerScan
 
 ```js
 React.useEffect(() => {
-  // intialize all the callbacks like onFrame, onScanFinish, onError etc.
+  // initialize all the callbacks like onFrame, onScanFinish, onError etc.
   ...
 
   // Start Scan Process
@@ -190,7 +191,7 @@ React.useEffect(() => {
 
 ### `onFrame()`
 
-During Scan you recieve data from every processed frame through this callback.
+During Scan you receive data from every processed frame through this callback.
 | Property Name | Type | Description |
 | --- | --- | --- |
 | type | string | Type of the frame. Which can be either `"calibration"` or `"scan"` |
@@ -203,7 +204,7 @@ During Scan you recieve data from every processed frame through this callback.
 If any error occurs during Scan, this callback will be called with the `Error` object.
 | Error Message | Cause/Reason |
 | --- | --- |
-| Finger movement detected during the scan. | Finger moved too much during the scan. |
+| Ensure your finger is correctly positioned on the camera and there is enough light if the flashlight isn't on. | Finger not placed properly on the camera, or insufficient light during scan. |
 | Flash could not be acquired. | (Non-Severe) This error will not Cancel the Scan.<br>This error will be logged in console, when device flashlight isn't accessible via the SDK. |
 
 [More Errors...](#Errors)
@@ -225,8 +226,8 @@ This function call starts the Scan.
 | calibrationTime_inSec | number | 10 | Duration of Calibration phase in sec (3-20) |
 | scanTime_inSec | number | 60 | Duration of Scan phase in sec (10-120) |
 | strict_mode | boolean | false | Strict Mode Config ([Read More](#StrictMode)) |
-| videoElement | HTMLVideoElement | | Ref (React) or DOMElement refering to video element |
-| canvasElement | HTMLCanvasElement | | Ref (React) or DOMElement refering to canvas element |
+| videoElement | HTMLVideoElement | | Ref (React) or DOMElement referring to video element |
+| canvasElement | HTMLCanvasElement | | Ref (React) or DOMElement referring to canvas element |
 
 ### `stopScan()`
 

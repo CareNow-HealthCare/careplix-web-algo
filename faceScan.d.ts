@@ -2,6 +2,7 @@ declare type intensity = { r: number; g: number; b: number };
 declare function startScan({
   calibrationTime_inSec,
   scanTime_inSec,
+  livelinessDetectionTime_inSec,
   liteModeRedetectionInterval_inSec,
   models_path,
   deviceModel,
@@ -13,6 +14,7 @@ declare function startScan({
 }: {
   calibrationTime_inSec?: number;
   scanTime_inSec?: number;
+  livelinessDetectionTime_inSec?: number;
   liteModeRedetectionInterval_inSec?: number;
   models_path?: string;
   deviceModel?: string;
